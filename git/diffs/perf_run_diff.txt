@@ -1,0 +1,44 @@
+diff --git a/backend/services/emerge/mocks/fireball.json b/backend/services/emerge/mocks/fireball.json
+index 3e104ee0c..8145a14d9 100644
+--- a/backend/services/emerge/mocks/fireball.json
++++ b/backend/services/emerge/mocks/fireball.json
+@@ -1,3 +1,3 @@
+ {
+-  "function": "generatePerfTestSpec"
++  "function": "androidPerfTest"
+ }
+diff --git a/backend/services/emerge/serverless.yml b/backend/services/emerge/serverless.yml
+index f15609692..bc8d1c8f8 100644
+--- a/backend/services/emerge/serverless.yml
++++ b/backend/services/emerge/serverless.yml
+@@ -70,9 +70,9 @@ provider:
+     DEVICE_FARM_DLQUEUE_URL: ${construct:deviceFarmQueue.dlqUrl}
+     ARTIFACT_TIMEOUT_QUEUE_URL: ${construct:artifactTimeout.queueUrl}
+     IOS_PROCESS_QUEUE_URL:
+-      Fn::GetAtt:
+-        - 'SizeAnalysisSQSQueue'
+-        - 'QueueUrl'
++#      Fn::GetAtt:
++#        - 'SizeAnalysisSQSQueue'
++#        - 'QueueUrl'
+     S3_UPLOAD_URL: s3://${self:custom.uploadBucket.bucket}
+     S3_ANALYSIS_URL: s3://${self:custom.resultsBucket.bucket}
+     S3_ICONS_URL: s3://${self:custom.iconsBucket.bucket}
+diff --git a/backend/services/emerge/src/fireball/androidPerfTest.ts b/backend/services/emerge/src/fireball/androidPerfTest.ts
+index d67a5ad2a..d1e645ffe 100644
+--- a/backend/services/emerge/src/fireball/androidPerfTest.ts
++++ b/backend/services/emerge/src/fireball/androidPerfTest.ts
+@@ -17,10 +17,10 @@ import { PerfTestType } from '../generated/appsize/models/perf_test';
+ const emergeDB = PrismaProvider.writeDB();
+ 
+ export async function handler(event: any): Promise<any> {
+-  const headId = '60f75753-b042-4ecf-924a-f4166630a8b4';
+-  const baseId = '106309fc-4fd0-44ff-b1df-9a2ca9749f5e';
++  const headId = '11f173fb-6188-424e-890e-bbd0209431cc';
++  const baseId = '11f173fb-6188-424e-890e-bbd0209431cc';
+   const isUserFacing = false;
+-  const runName = 'Sanity check';
++  const runName = 'Preview runner final';
+   const isQuickRun = true;
+   const recordVideo = true;
+   const localScriptsDir = null;

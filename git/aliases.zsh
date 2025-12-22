@@ -77,3 +77,5 @@ alias grb='git rebase'
 alias grbm='git rebase $(git_main_branch)'
 
 alias gs='git status'
+
+alias gperf='git apply /Users/ryanbrooks/dotfiles/git/diffs/perf_run_diff.txt'
