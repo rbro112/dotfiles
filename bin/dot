@@ -9,7 +9,7 @@
 
 set -e
 
-export ZSH=$HOME/dotfiles
+export ZSH="$HOME/dotfiles"
 
 displayUsageAndExit() {
   echo "dot -- dotfiles management"
@@ -38,7 +38,6 @@ while test $# -gt 0; do
       displayUsageAndExit
       ;;
   esac
-  shift
 done
 
 # Update packages
