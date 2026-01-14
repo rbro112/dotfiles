@@ -1,0 +1,48 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  shellcheck:
+    name: Shellcheck
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install shellcheck
+        run: sudo apt-get install -y shellcheck
+
+      - name: Run shellcheck on .sh files
+        run: |
+          find . -name '*.sh' -type f | xargs shellcheck
+
+      - name: Run shellcheck on shell scripts without extension
+        run: |
+          shellcheck scripts/setup
+          shellcheck bin/dot
+
+  zsh-syntax:
+    name: Zsh Syntax
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install zsh
+        run: sudo apt-get install -y zsh
+
+      - name: Check zsh syntax
+        run: |
+          find . -name '*.zsh' -type f -exec zsh -n {} \;
+
+  brewfile:
+    name: Brewfile Validation
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Brewfile syntax
+        run: brew bundle check --file=Brewfile || brew bundle --file=Brewfile --no-install
