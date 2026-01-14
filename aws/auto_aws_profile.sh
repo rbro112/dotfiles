@@ -58,7 +58,7 @@ fi
 # Optional: Add this to your .aws-profile.sh if you want to disable the automatic checking temporarily
 disable_auto_aws_profile() {
     if [ -n "$BASH_VERSION" ]; then
-        PROMPT_COMMAND=$(echo "$PROMPT_COMMAND" | sed 's/set_aws_profile;//')
+        PROMPT_COMMAND=${PROMPT_COMMAND//set_aws_profile;/}
     elif [ -n "$ZSH_VERSION" ]; then
         unfunction precmd
     fi
@@ -69,6 +69,7 @@ enable_auto_aws_profile() {
     if [ -n "$BASH_VERSION" ]; then
         PROMPT_COMMAND="set_aws_profile;$PROMPT_COMMAND"
     elif [ -n "$ZSH_VERSION" ]; then
+        # shellcheck disable=SC2317
         precmd() { set_aws_profile; }
     fi
     echo "Automatic AWS profile switching enabled"
