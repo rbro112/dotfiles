@@ -45,4 +45,4 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Validate Brewfile syntax
-        run: brew bundle check --file=Brewfile || brew bundle --file=Brewfile --no-install
+        run: brew bundle list --file=Brewfile --all
