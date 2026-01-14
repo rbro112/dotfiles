@@ -1,0 +1,5 @@
+export AWS_PROFILE_EMERGE=default
+export AWS_PROFILE_PERSONAL=personal
+
+# Default
+export AWS_PROFILE=$AWS_PROFILE_EMERGE
