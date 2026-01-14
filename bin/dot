@@ -1,55 +1,57 @@
 #!/bin/sh
 #
-# dot
+# dot - dotfiles management
 #
-# `dot` handles installation, updates, things like that. Run it periodically
-# to make sure you're on the latest and greatest.
+# Usage:
+#   dot          Update packages and macOS defaults
+#   dot -e       Open dotfiles directory for editing
+#   dot -h       Show help
 
 set -e
 
-parentDirectory="$(cd "$( dirname "${BASH_SOURCE[0]}" )" && pwd -P)"
-dotfilesDirectory="$(cd "$( dirname "$parentDirectory" )" && pwd -P)"
+export ZSH=$HOME/dotfiles
 
 displayUsageAndExit() {
-	echo "dot -- dotfiles management"
-	echo ""
-	echo "Usage: dot [options]"
-	echo ""
-	echo "Options:"
-	echo "  -e, --edit    Open dotfiles directory for editing"
-	echo "  -h, --help    Show this help message and exit"
-	exit
+  echo "dot -- dotfiles management"
+  echo ""
+  echo "Usage: dot [options]"
+  echo ""
+  echo "Options:"
+  echo "  -e, --edit    Open dotfiles directory for editing"
+  echo "  -h, --help    Show this help message and exit"
+  echo ""
+  echo "Without options: updates brew packages and macOS defaults"
+  exit
 }
 
 while test $# -gt 0; do
-	case "$1" in
-		"-h"|"--help")
-			displayUsageAndExit
-			;;
-		"-e"|"--edit")
-			exec "$EDITOR" "$dotfilesDirectory"
-			exit
-			;;
-		*)
-			echo "Invalid option: $1"
-			displayUsageAndExit
-			;;
-	esac
-	shift
+  case "$1" in
+    "-h"|"--help")
+      displayUsageAndExit
+      ;;
+    "-e"|"--edit")
+      exec "$EDITOR" "$ZSH"
+      exit
+      ;;
+    *)
+      echo "Invalid option: $1"
+      displayUsageAndExit
+      ;;
+  esac
+  shift
 done
 
-export ZSH=$HOME/dotfiles
-
-# Set macOS defaults
-$ZSH/macos/set_defaults.sh
-
-# Install homebrew
-$ZSH/brew/install.sh 2>&1
-
-# Upgrade homebrew
+# Update packages
 echo "› brew update"
 brew update
 
-# Install software
-echo "› $ZSH/scripts/install"
-$ZSH/scripts/install
+echo "› brew bundle"
+brew bundle --file="$ZSH/Brewfile"
+
+# Set macOS defaults
+if [ -f "$ZSH/macos/set_defaults.sh" ]; then
+  echo "› Setting macOS defaults"
+  "$ZSH/macos/set_defaults.sh"
+fi
+
+echo "› Done!"

@@ -30,7 +30,7 @@ alias ls="command ls ${colorflag}"
 
 # IP addresses
 alias ip="dig +short myip.opendns.com @resolver1.opendns.com"
-alias localip="ipconfig getifaddr en1"
+alias localip="ipconfig getifaddr en0"
 
 # Always enable colored `grep` output
 # Note: `GREP_OPTIONS="--color=auto"` is deprecated, hence the alias usage.
@@ -39,9 +39,3 @@ alias fgrep='fgrep --color=auto'
 alias egrep='egrep --color=auto'
 
 alias reload='. ~/.zshrc'
-
-# Always list directory contents upon 'cd'
-cd() { 
-	builtin cd "$@";
-	l;
-}

@@ -12,18 +12,18 @@ set_aws_profile() {
         LAST_AWS_DIR="$current_dir"
         
         # Add your directory mappings here
+        # Customize these paths for your setup
         case "$current_dir" in
-            /Users/ryanbrooks/Documents/emerge*)
-                if [ "$AWS_PROFILE" != "work" ]; then
-                    aws_personal
-                    echo "AWS Profile set to: work"
+            $HOME/Documents/work*)
+                if [ "$AWS_PROFILE" != "$AWS_PROFILE_EMERGE" ]; then
+                    aws_emerge
+                    echo "AWS Profile set to: $AWS_PROFILE_EMERGE"
                 fi
                 ;;
-            /path/to/personal/project*)
-                if [ "$AWS_PROFILE" != "personal" ]; then
-                    export AWS_PROFILE=personal
-                    export AWS_DEFAULT_PROFILE=personal
-                    echo "AWS Profile set to: personal"
+            $HOME/Documents/personal*)
+                if [ "$AWS_PROFILE" != "$AWS_PROFILE_PERSONAL" ]; then
+                    aws_personal
+                    echo "AWS Profile set to: $AWS_PROFILE_PERSONAL"
                 fi
                 ;;
             *)

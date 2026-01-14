@@ -1,4 +1,6 @@
-export NPM_BIN="/usr/local/bin/npm"
-export NPM_GLOBAL_BIN="$HOME/.npm-global/bin"
+# NVM directory (used by node/init.zsh)
 export NVM_DIR="$HOME/.nvm"
-export PATH="$NPM_BIN:$NPM_GLOBAL_BIN:$NVM_DIR:$PATH"
+
+# Global npm packages
+export NPM_GLOBAL_BIN="$HOME/.npm-global/bin"
+export PATH="$NPM_GLOBAL_BIN:$PATH"
