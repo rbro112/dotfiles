@@ -1,0 +1,9 @@
+# Ghostty Configuration
+# Managed in dotfiles
+
+# Theme
+theme = /Users/ryanbrooks/dotfiles/theme/darcula.ghostty
+
+# Font
+font-family = "JetBrains Mono"
+font-size = 13
