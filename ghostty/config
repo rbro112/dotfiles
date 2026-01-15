@@ -1,9 +1,15 @@
 # Ghostty Configuration
 # Managed in dotfiles
 
+# Working Directory
+working-directory = /Users/ryanbrooks
+window-inherit-working-directory = false
+
 # Theme
 theme = /Users/ryanbrooks/dotfiles/theme/darcula.ghostty
 
 # Font
 font-family = "JetBrains Mono"
 font-size = 13
+
+font-thicken = true
