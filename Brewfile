@@ -18,3 +18,6 @@ brew "make"
 brew "openjdk@11"
 brew "openjdk@17"
 cask "temurin@8"
+
+# Terminal
+cask "ghostty"
