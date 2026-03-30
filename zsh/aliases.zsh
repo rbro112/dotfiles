@@ -7,6 +7,7 @@ alias ....="cd ../../.."
 alias .....="cd ../../../.."
 alias ~="cd ~" # `cd` is probably faster to type though
 alias -- -="cd -"
+alias cdrdr="cd ~/Documents/rdr"
 
 alias cls='clear' # Good 'ol Clear Screen command
 # Shortcuts

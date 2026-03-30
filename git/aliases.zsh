@@ -76,4 +76,39 @@ alias gpoH='git push origin HEAD'
 alias grb='git rebase'
 alias grbm='git rebase $(git_main_branch)'
 
+# Sync current branch with trunk (similar to gt sync)
+# Fetches latest, updates trunk, rebases current branch, and cleans up merged branches
+gsync() {
+    local main_branch=$(git_main_branch)
+    local current_branch=$(git_current_branch)
+
+    # Fetch with prune so stale remote tracking branches are removed
+    git fetch --prune origin || return 1
+
+    if [[ "$current_branch" == "$main_branch" ]]; then
+        # On trunk, just pull to update
+        git pull origin "$main_branch"
+    else
+        # Update local trunk without switching to it
+        git branch -f "$main_branch" "origin/$main_branch"
+
+        # If current branch's remote is gone, switch to trunk
+        if ! git rev-parse --verify "origin/$current_branch" &>/dev/null; then
+            echo "Branch '$current_branch' has been merged. Switching to $main_branch."
+            git checkout "$main_branch"
+        else
+            git rebase "$main_branch"
+        fi
+    fi
+
+    # Delete any local branches whose remote tracking branch is gone
+    local gone_branches=$(git branch -vv | grep ': gone]' | sed 's/^[* +]*//' | awk '{print $1}')
+    if [[ -n "$gone_branches" ]]; then
+        echo "$gone_branches" | while read -r branch; do
+            echo "Deleting merged branch: $branch"
+            git branch -D "$branch"
+        done
+    fi
+}
+
 alias gs='git status'
