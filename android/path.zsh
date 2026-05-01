@@ -1,3 +1,5 @@
+[[ "$(uname -s)" == "Darwin" ]] || return 0
+
 export ANDROID_HOME=${HOME}/Library/Android/sdk
 export TOOLS=${ANDROID_HOME}/tools
 export TOOLS_BIN=${TOOLS}/bin/

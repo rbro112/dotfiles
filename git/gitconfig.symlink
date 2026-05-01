@@ -120,3 +120,6 @@
 	required = true
 [init]
 	defaultBranch = main
+[user]
+	email = ryanjeffrey.brooks112@gmail.com
+	name = Ryan Brooks
