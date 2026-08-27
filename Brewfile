@@ -7,8 +7,11 @@ brew "nvm"
 brew "direnv"
 brew "rbenv"
 
-# Node
-brew "node"
+# Runtime selected by .python-version
+brew "python@3.14"
+
+# GitHub
+brew "gh"
 
 # Android
 brew "bundletool"
@@ -21,3 +24,4 @@ cask "temurin@8"
 
 # Terminal
 cask "ghostty"
+cask "font-jetbrains-mono"

@@ -1,5 +1,7 @@
-if [[ "$(uname -s)" == "Darwin" ]]; then
+if [[ -x "/opt/homebrew/bin/brew" ]]; then
   export BREW="/opt/homebrew/bin"
+elif [[ -x "/usr/local/bin/brew" ]]; then
+  export BREW="/usr/local/bin"
 elif [[ -d "/home/linuxbrew/.linuxbrew/bin" ]]; then
   export BREW="/home/linuxbrew/.linuxbrew/bin"
 fi

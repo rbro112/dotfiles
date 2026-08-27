@@ -49,12 +49,19 @@ setup_gitconfig () {
     user ' - What is your github author email?'
     read -r -e git_authoremail
 
-    sed -e "s/AUTHORNAME/$git_authorname/g" \
-        -e "s/AUTHOREMAIL/$git_authoremail/g" \
-        -e "s/GIT_CREDENTIAL_HELPER/$git_credential/g" \
-        git/gitconfig.local.symlink.example > git/gitconfig.local.symlink
+    cp git/gitconfig.local.symlink.example git/gitconfig.local.symlink
+    git config --file git/gitconfig.local.symlink credential.helper "$git_credential"
+    git config --file git/gitconfig.local.symlink user.name "$git_authorname"
+    git config --file git/gitconfig.local.symlink user.email "$git_authoremail"
 
     success 'gitconfig'
+  fi
+}
+
+setup_localrc () {
+  if ! [ -f "$DOTFILES_ROOT/.localrc" ]; then
+    cp "$DOTFILES_ROOT/.localrc.example" "$DOTFILES_ROOT/.localrc"
+    success 'created .localrc from example'
   fi
 }
 
@@ -124,11 +131,46 @@ install_dotfiles () {
   done
 }
 
+install_ghostty_config () {
+  info 'installing Ghostty config'
+
+  local overwrite_all=false backup_all=false skip_all=false
+  local ghostty_xdg_dir="${XDG_CONFIG_HOME:-$HOME/.config}/ghostty"
+  local ghostty_config="$ghostty_xdg_dir/config"
+
+  if [ "$(uname -s)" == "Darwin" ]; then
+    ghostty_config="$HOME/Library/Application Support/com.mitchellh.ghostty/config.ghostty"
+  fi
+
+  mkdir -p "$(dirname "$ghostty_config")" "$ghostty_xdg_dir/themes"
+  link_file "$DOTFILES_ROOT/ghostty/config" "$ghostty_config"
+  link_file "$DOTFILES_ROOT/theme/darcula.ghostty" "$ghostty_xdg_dir/themes/darcula"
+}
+
 install_homebrew () {
   if ! command -v brew &> /dev/null; then
     info "Installing Homebrew"
     /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
     success "Homebrew installed"
+  fi
+}
+
+configure_homebrew_shell () {
+  local brew_command=''
+
+  if command -v brew &> /dev/null; then
+    brew_command="$(command -v brew)"
+  else
+    for candidate in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
+      if [ -x "$candidate" ]; then
+        brew_command="$candidate"
+        break
+      fi
+    done
+  fi
+
+  if [ -n "$brew_command" ]; then
+    eval "$("$brew_command" shellenv)"
   fi
 }
 
@@ -138,14 +180,66 @@ install_packages () {
   success "Packages installed"
 }
 
+install_runtime_versions () {
+  info 'installing pinned runtime versions'
+
+  if command -v brew &> /dev/null; then
+    export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+    mkdir -p "$NVM_DIR"
+
+    local nvm_script
+    nvm_script="$(brew --prefix nvm)/nvm.sh"
+    if [ -s "$nvm_script" ]; then
+      # shellcheck source=/dev/null
+      source "$nvm_script"
+      local node_version
+      node_version="$(<"$DOTFILES_ROOT/.nvmrc")"
+      nvm install "$node_version"
+      nvm alias default "$node_version"
+      nvm use "$node_version"
+    fi
+  fi
+
+  if command -v pyenv &> /dev/null; then
+    pyenv global "$(<"$DOTFILES_ROOT/.python-version")"
+  fi
+
+  if command -v rbenv &> /dev/null; then
+    rbenv global "$(<"$DOTFILES_ROOT/.ruby-version")"
+  fi
+
+  success 'runtime versions installed'
+}
+
+install_gh_extensions () {
+  local gh_stack_version='0.1.0'
+  local installed_version=''
+
+  if ! command -v gh &> /dev/null; then
+    return
+  fi
+
+  installed_version="$(gh stack --version 2>/dev/null | awk '{print $4}' || true)"
+  if [ "$installed_version" != "$gh_stack_version" ]; then
+    info "installing gh-stack $gh_stack_version"
+    gh extension install github/gh-stack --force --pin "v$gh_stack_version"
+    success "gh-stack $gh_stack_version installed"
+  fi
+}
+
 # Run setup
 echo ''
+setup_localrc
 setup_gitconfig
 install_dotfiles
+install_ghostty_config
 
 if [ "$(uname -s)" == "Darwin" ]; then
   install_homebrew
+  configure_homebrew_shell
   install_packages
+  install_runtime_versions
+  install_gh_extensions
 
   # Set macOS defaults
   if [ -f "$DOTFILES_ROOT/macos/set_defaults.sh" ]; then

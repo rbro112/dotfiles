@@ -1,21 +1,32 @@
 #!/bin/zsh
-# shortcut to this dotfiles path is $ZSH
-export ZSH=$HOME/dotfiles
+# Resolve the repository from this file so the checkout can live anywhere.
+export DOTFILES_ROOT="${${(%):-%N}:A:h:h}"
 
-# Stash your environment variables in ~/.localrc. This means they'll stay out
-# of your main dotfiles repository (which may be public, like this one), but
-# you'll have access to them in your scripts.
+# Retain $ZSH for compatibility with the existing topic files.
+export ZSH="$DOTFILES_ROOT"
+
+# Stash environment variables in a local rc file. This keeps secrets out of the
+# tracked dotfiles while still making them available to shell scripts. The repo
+# local file is loaded last so machine-specific dotfiles values can override
+# home-level defaults.
 if [[ -a ~/.localrc ]]
 then
   source ~/.localrc
+fi
+
+if [[ -a "$ZSH/.localrc" ]]
+then
+  source "$ZSH/.localrc"
 fi
 
 # all of our zsh files
 typeset -U config_files
 config_files=($ZSH/**/*.zsh)
 
-# Reset the path variable before setting again
-export PATH=/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin
+# Keep inherited tooling available while ensuring standard system paths exist.
+typeset -U path
+path=(/usr/local/bin /usr/bin /bin /usr/sbin /sbin $path)
+export PATH
 
 # load the path files
 for file in ${(M)config_files:#*/path.zsh}

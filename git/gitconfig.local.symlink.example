@@ -1,0 +1,9 @@
+# This file is copied to gitconfig.local.symlink during interactive setup.
+# Machine-specific identity and credentials belong here, not in the public config.
+
+[credential]
+	helper = cache
+
+[user]
+	name = Your Name
+	email = you@example.com

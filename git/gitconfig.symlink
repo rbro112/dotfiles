@@ -110,9 +110,6 @@
 	# Show most recently changed branches first.
 	sort = -committerdate
 
-[credential]
-	helper = osxkeychain
-
 [filter "lfs"]
 	clean = git-lfs clean -- %f
 	smudge = git-lfs smudge -- %f
@@ -120,6 +117,3 @@
 	required = true
 [init]
 	defaultBranch = main
-[user]
-	email = ryanjeffrey.brooks112@gmail.com
-	name = Ryan Brooks

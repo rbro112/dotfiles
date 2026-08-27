@@ -1,0 +1,4 @@
+# Copy this file to .localrc and fill in secrets.
+# The real .localrc is ignored by Git.
+
+export OPENROUTER_API_KEY=""

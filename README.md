@@ -9,26 +9,44 @@ Heavily inspired by https://github.com/mathiasbynens/dotfiles. Modified to work 
 ## Setup
 
 ```bash
-git clone https://github.com/rbro112/dotfiles.git && cd dotfiles && source setup.sh
+git clone https://github.com/rbro112/dotfiles.git ~/dotfiles
+cd ~/dotfiles
+./scripts/setup
 ```
 
-To update, cd into the dotfiles directory and then:
+The interactive setup creates machine-local Git configuration, links the shell
+and Ghostty configuration, installs the Brewfile, selects the pinned runtimes,
+and installs the pinned `gh-stack` extension.
+
+Before opening a new shell, add secrets to the ignored local configuration:
 
 ```bash
-source setup.sh
+$EDITOR .localrc
 ```
 
-To update without a confirmation prompt:
+Use `./install.sh` for automated environments. It delegates to the same setup in
+non-interactive mode.
+
+## Updating
 
 ```bash
-source setup.sh -f
+cd ~/dotfiles
+git pull
+./scripts/setup
 ```
 
-## What's custom?
+## Local configuration
 
-TODO
+- `.localrc` stores API keys and other machine-specific environment variables.
+- `git/gitconfig.local.symlink` stores Git identity and credential settings.
+- Both files are ignored by Git; their tracked `.example` files document the
+  expected shape without containing secrets.
 
-## Left to do
+## Pinned tools
 
-- Fix bash prompt to not show git info if not in git repo.
-- Reload necessary to refresh git
+- Node is pinned by `.nvmrc` and installed through NVM.
+- Python and Ruby are explicitly pinned to their system selections through
+  `.python-version` and `.ruby-version`.
+- Java 8, 11, and 17 are installed by the Brewfile, with Java 17 as the shell
+  default.
+- `gh-stack` is pinned in `scripts/setup`.

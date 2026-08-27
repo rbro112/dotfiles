@@ -7,9 +7,9 @@ export PLATFORM_TOOLS=${ANDROID_HOME}/platform-tools
 export BUILD_TOOLS=${ANDROID_HOME}/build-tools/31.0.0
 
 # Emulator.wtf
-export ANDROID_BIN=~/dotfiles/android/bin/
+export ANDROID_BIN="$DOTFILES_ROOT/android/bin"
 
-export PATH="$ANDROID_HOME:$TOOLS:$PLATFORM_TOOLS:$TOOLS_BIN:$BUILD_TOOLS:$XML2AXML:$ANDROID_BIN:$PATH"
+export PATH="$ANDROID_HOME:$TOOLS:$PLATFORM_TOOLS:$TOOLS_BIN:$BUILD_TOOLS:$ANDROID_BIN:$PATH"
 
 # Compiler cache for AOSP
 export USE_CCACHE=1

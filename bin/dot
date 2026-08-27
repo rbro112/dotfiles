@@ -9,7 +9,9 @@
 
 set -e
 
-export ZSH="$HOME/dotfiles"
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd -P)
+export DOTFILES_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd -P)
+export ZSH="$DOTFILES_ROOT"
 
 displayUsageAndExit() {
   echo "dot -- dotfiles management"

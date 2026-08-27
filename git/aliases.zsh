@@ -111,4 +111,5 @@ gsync() {
     fi
 }
 
-alias gs='git status'
+# `gs` is now `gh stack` (see gh-stack.zsh); `git status` moved to `gst`.
+alias gst='git status'

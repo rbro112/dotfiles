@@ -2,11 +2,11 @@
 # Managed in dotfiles
 
 # Working Directory
-working-directory = /Users/ryanbrooks
+working-directory = home
 window-inherit-working-directory = false
 
 # Theme
-theme = /Users/ryanbrooks/dotfiles/theme/darcula.ghostty
+theme = darcula
 
 # Font
 font-family = "JetBrains Mono"
